@@ -1,0 +1,275 @@
+---
+# title: "Monografia I"
+format: 
+  revealjs:
+    theme: [default, template.scss]
+    #include-after-body: clean_title_page.html
+    #logo: imagens/logo_rodape.png
+    #footer: "R-Ladies Vitória"
+    center-title-slide: true
+    transition: none
+    transition-speed: default
+    width: 1600
+    height: 900
+execute: 
+  include: true
+  eval: true
+  echo: true
+toc: false
+toc-title: Sumário
+---
+
+##  {.title background-color="#364261"} 
+
+<br> <br>
+
+::: info-direita
+Universidade Federal do Espírito Santo<br> Centro de Ciências Exatas<br> Departamento de Estatística
+:::
+
+<br> <br>
+
+::: titulo-minicurso
+Análise de exposições sob a perspectiva do visitante no *Museo* M9
+:::
+
+<br>
+
+::: subtitulo-minicurso 
+Discentes: Vitória Nascimento de Jesus Sesana e André de Almeida Melo
+:::
+
+::: subtitulo-minicurso
+Docente: Dr. Adelmo Inacio Bertolde
+:::
+
+<br> <br>  <br> <br>
+
+::: local-data
+Vitória - ES <br> 2026
+:::
+
+
+# Contextualização {background-color="#364261"}
+
+## Sobre a demandante
+
+<br>
+
+**Ana Claudia Berwanger** realizará pós-doutorado na Itália em 2026, sob supervisão da Universidade de Padova. Docente do Departamento de Design da Universidade Federal do Espírito Santo desde 1999, passou a dedicar-se ao campo dos museus a partir da pandemia, por constatar o vigor e a criatividade de tais instituições na reação ao isolamento social. Desde então, tem investigado o potencial dos museus como campo profissional estratégico, buscando articulá-lo ao Design e a outras áreas, com foco na ampliação de oportunidades de trabalho e geração de renda para jovens egressos universitários.
+
+## Situação dos museus capixabas
+
+<br>
+
+- Segundo o Cadastro Nacional de Museus (CNM), o Espírito Santo registra 84 museus em seu território, a respeito dos quais **não existem informações aprofundadas conhecidas**; 
+
+- Dados analisados até 2017, em parceria com a Secretaria de Estado da Cultura do Espírito Santo (SecultES), resultaram no relatório Museus do Espírito Santo em Números (2020);
+
+- Diagnóstico aponta fragilidades significativas no setor;
+
+- **Apenas 7% dos museus possuem Plano Museológico.**
+
+::: {.callout-warning}
+## Problema central nos museus capixabas:
+Observam-se indícios de fragilidades institucionais dos museus capixabas caracterizadas por gestão e planejamento insuficientes, equipes reduzidas ou com qualificação limitada, além de restrições estruturais que comprometem o pleno funcionamento das atividades. Soma-se a esse cenário a carência de políticas públicas contínuas, fator que dificulta a consolidação de ações de longo prazo e a sustentabilidade das iniciativas.
+:::
+
+## *Museo* M9
+
+<br>
+
+O *Museo* M9[^1] é um museu contemporâneo localizado em Mestre, na região metropolitana de Veneza, Itália, fundado em 2018. Ele se diferencia de museus tradicionais da área por alguns aspectos bem marcantes:
+
+1. Conceito: Museu multimídia sem acervo físico, focado na história do século XX
+
+2. Exposições: Instalações digitais, vídeos e experiências interativas
+
+3. Diferencial: Contrasta com museus tradicionais de Veneza, aproximando cultura e tecnologia
+
+4. Desafio: Atrair públicos e desenvolver ferramentas para análise de visitantes
+
+
+[^1]: Acesse o site do *Museo* M9 em: [https://www.m9museum.it/en/](https://www.m9museum.it/en/).
+
+## *Museo* M9
+
+<br>
+
+<br>
+
+<div style="display: flex; justify-content: center;">
+
+```{r, echo=FALSE}
+library(leaflet)
+
+# Coordenadas de Veneza
+lat <- 45.491615
+lng <- 12.241073
+
+leaflet() %>%
+  addTiles() %>%
+  setView(lng = lng, lat = lat, zoom = 13) %>%
+  addMarkers(lng = lng, lat = lat, popup = "Veneza")
+```
+
+</div>
+
+## Objetivo Geral 
+
+<br>
+
+Desenvolver, por meio do estudo de caso do M9, uma ferramenta e
+metodologia integradas para análise de exposições sob a perspectiva do visitante, capaz de
+viabilizar análises expográficas em sintonia com estudos de público em museus diversos.
+
+
+## Objetivos Específicos
+
+<br>
+
+<div style="font-size:1em; text-align:justify;">
+
+::: {.columns}
+
+::: {.column width="50%"}
+1. Analisar as estratégias e recursos online disponibilizados aos visitantes pelo Museo M9 para preparação prévia da visita à mostra permanente.
+<br>
+2. Analisar o espaço e a experiência presencial inicial do visitante, quando da chegada à exposição permanente do Museo M9;
+<br>
+3. Analisar o espaço geral da exposição permanente do Museo M9, em
+termos de navegação, orientação física e orientação conceitual do visitante;
+:::  
+
+::: {.column width="50%"}
+4. Análise global dos 8 setores temáticos da exposição;
+<br>
+5. Análise detalhada de cada dispositivo em cada setor;
+<br>
+6. Elaborar relatórios com conclusões parciais e sugestões de melhoria;
+<br>
+7. Identificação de pontos que exigem pesquisa de público; elaboração de perguntas e instrumentos para diferentes perfis de visitantes e não-visitantes.
+:::
+:::
+
+</div>
+
+## Resultados esperados da pesquisa 
+
+<br>
+
+1. Elaboração de análises e recomendações para o Museo M9, a serem implementadas conforme avaliação do museu;
+
+<br>
+
+2. Desenvolvimento de instrumentos e metodologias integrados e compartilháveis, aplicáveis a diferentes contextos museais, com foco nos museus regionais do Espírito Santo;
+
+<br>
+
+3. Sistematização de informações aprofundadas sobre o Museo M9 e fortalecimento das relações institucionais entre o museu e o Brasil, considerando o potencial de aceitação de seu modelo museal pelo público brasileiro.
+
+# Estatística e o Lestat  {background-color="#364261"}
+
+## Como a estatística pode ajudar? 
+
+<br>
+
+1. Elaboração de plano amostral;
+
+<br>
+
+2. Elaboração de construtos e instrumentos de coleta de dados por meio de questionários;
+
+<br>
+
+3. Tratamento dos dados, inferência estatística e modelagem.
+
+
+## Como o Lestat pode ajudar?
+
+<br>
+
+Considerando a dimensão, o nível de complexidade dos procedimentos envolvidos na pesquisa e o tempo limitado da equipe, não será possível para o Lestat executar todo o trabalho estatístico necessário. Por isso, nos limitaremos a fornecer orientações gerais à demandante sobre possíveis técnicas estatísticas que possam ser úteis para o desenvolvimento da pesquisa.
+
+
+# Sugestões de técnicas estatísticas {background-color="#364261"}
+
+## Planejamento amostral
+
+<br>
+
+1. **Método:** Devido à diversidade de público mencionada no projeto de pesquisa, propomos a
+adoção de amostragem estratificada por tipo de público. Estratos: visitantes locais; turistas
+nacionais; turistas internacionais; alunos de escolas; não visitantes.
+2. **Procedimento:** Para tornar o procedimento viável na prática, sugerimos que a amostra se
+baseie em seleção sistemática no próprio museu (para todas as categorias de visitantes) e em
+outros pontos turísticos, hotéis ou local de grande circulação de turistas (para não visitantes),
+com a adoção de cota mínima para cada estrato.
+3. **Tamanho amostral:** deverá ser calculado após a realização de estudo piloto para estimação
+prévia da variância e teste do instrumento de coleta.
+
+## Diretrizes sugeridas
+
+<br>
+
+1. Algumas variáveis importantes a serem coletadas via questionário (com base nas diretrizes
+de Stephen Bitgood): esforço cognitivo; esforço físico;
+valor percebido; clareza narrativa; orientação espacial; satisfação geral; fadiga percebida.
+
+2. As respostas podem ser codificadas em escala Likert. O questionário deve ser curto e
+preferencialmente aplicado presencialmente, devido ao procedimento de seleção sistemática. 
+
+3. Deverá ser realizado estudo piloto para verificar a viabilidade e qualidade do instrumento de
+coleta, assim como para obter uma estimativa prévia da variância, o que tornará possível o
+cálculo do tamanho amostral.
+
+## Recomendação de bibliografia
+
+<br>
+
+1. Scale Development: Theory and Applications - Robert F. DeVellis; 
+
+2. Evaluation in Museums and Cultural Organizations — John Falk & Lynn Dierking; 
+3. Designing Surveys: A Guide to Decisions and
+Procedures — Ronald Czaja & Johnny Blair.
+
+## Estatística descritiva (básico)
+
+<br>
+
+Consiste em resumir e organizar os dados coletados, utilizando medidas como médias, medianas, desvios-padrão, frequências e proporções. Esse tipo de análise permite entender padrões gerais, identificar outliers e fornecer uma visão inicial sobre o comportamento dos visitantes e não-visitantes do museu.
+
+
+## Comparações entre grupos: ANOVA ou Kruskal-Wallis
+
+<br>
+
+Para comparar médias ou distribuições entre diferentes grupos de visitantes (por exemplo, idade, gênero, frequência de visitas), a ANOVA é usada se os dados seguem uma distribuição aproximadamente normal e com variâncias homogêneas. Se essas condições não forem atendidas, o teste Kruskal-Wallis, não paramétrico, é uma alternativa robusta que compara medianas entre grupos.
+
+## Modelagem
+
+<br>
+
+Dependendo das variáveis coletadas e das questões da pesquisa, diferentes modelos estatísticos podem ser aplicados:
+
+1. **Regressão linear:** para prever variáveis contínuas, como satisfação ou tempo de visita.
+
+2. **Regressão logística:** para variáveis categóricas binárias, como “visitou exposições temporárias: sim/não”.
+
+3. **Modelos multinível (hierárquicos):** ideais quando há estruturação dos dados em estratos, como visitantes agrupados por dia, turno ou seção do museu, permitindo capturar variações em diferentes níveis.
+
+## Análise de sobrevivência
+
+<br>
+
+Se o tempo de permanência dos visitantes no museu ou em determinadas áreas for registrado, a análise de sobrevivência permite modelar o “tempo até um evento”, neste caso a saída do museu ou de um aparelho específico. Essa técnica fornece estimativas do tempo médio de permanência e permite avaliar fatores que influenciam a duração da visita.
+
+# Considerações e Referências {background-color="#364261"}
+
+
+## Considerações finais
+
+<br>
+
+O projeto ainda se encontra em fase inicial, o que impossibilitou a realização prática até o momento.
+Apesar disso, foram sugeridas técnicas simples de amostragem e inferência estatística, com o objetivo de apoiar o desenvolvimento do projeto de pesquisa da demandante sobre a avaliação do Museo M9.
